@@ -8,3 +8,20 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Secrets: real keys live in .env; .env.example (placeholders only) is committed
+.env
+.env.*
+!.env.example
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# OS / editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Throwaway experiments (Lesson 2 scratch scripts)
+scratch/

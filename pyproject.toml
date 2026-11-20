@@ -1,7 +1,7 @@
 [project]
 name = "askit"
 version = "0.1.0"
-description = "Add your description here"
+description = "This is test application for practice on python and AI related stuff"
 readme = "README.md"
 authors = [
     { name = "jjpb", email = "punongbayanjonathan@gmail.com" }
@@ -21,4 +21,5 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]

@@ -3,7 +3,7 @@ from pathlib import Path
 
 PROVIDER_SDKS = {"ollama", "openai", "anthropic"}
 ADAPTERS = {"ml/models/ollama_model.py"}
-SRC = Path(__file__).resolve().parents[1] / "src" / "askit"
+SRC = Path(__file__).resolve().parents[1] / "src" / "convoke"
 
 
 def top_level_imports(path: Path) -> set[str]:

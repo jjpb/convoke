@@ -1,13 +1,13 @@
 from types import SimpleNamespace
 
-from askit.ml.models.ollama_model import (
+from convoke.ml.models.ollama_model import (
     OllamaModel,
     from_ollama_response,
     to_ollama_messages,
 )
-from askit.models.message import Message
-from askit.models.model_reply import ModelReply
-from askit.models.tool_call import ToolCall
+from convoke.models.message import Message
+from convoke.models.model_reply import ModelReply
+from convoke.models.tool_call import ToolCall
 
 
 def test_to_ollama_messages_puts_instruction_first_as_system():

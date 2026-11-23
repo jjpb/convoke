@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-from askit.models.tool_call import ToolCall
+from convoke.models.tool_call import ToolCall
 
 
 @dataclass

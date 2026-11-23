@@ -1,7 +1,7 @@
 from typing import Protocol
 
-from askit.models.message import Message
-from askit.models.model_reply import ModelReply
+from convoke.models.message import Message
+from convoke.models.model_reply import ModelReply
 
 
 class ChatModel(Protocol):

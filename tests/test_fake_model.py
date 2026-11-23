@@ -1,10 +1,10 @@
 import pytest
 
-from askit.ml.models.chat_model import ChatModel
-from askit.ml.models.fake_model import FakeModel
-from askit.models.message import Message
-from askit.models.model_reply import ModelReply
-from askit.models.tool_call import ToolCall
+from convoke.ml.models.chat_model import ChatModel
+from convoke.ml.models.fake_model import FakeModel
+from convoke.models.message import Message
+from convoke.models.model_reply import ModelReply
+from convoke.models.tool_call import ToolCall
 
 
 def test_returns_scripted_replies_in_order():

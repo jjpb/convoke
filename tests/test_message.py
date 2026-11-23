@@ -1,4 +1,4 @@
-from askit.main import show_message
+from convoke.main import show_message
 
 
 def test_hello():

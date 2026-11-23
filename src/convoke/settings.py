@@ -10,8 +10,8 @@ class ModelSettings:
 
 def load_model_settings() -> ModelSettings:
     return ModelSettings(
-        provider=os.getenv("ASKIT_MODEL_PROVIDER", "ollama"),
-        model=os.getenv("ASKIT_MODEL", "qwen3"),
-        temperature=float(os.getenv("ASKIT_TEMPERATURE", "0")),
+        provider=os.getenv("CONVOKE_MODEL_PROVIDER", "ollama"),
+        model=os.getenv("CONVOKE_MODEL", "qwen3"),
+        temperature=float(os.getenv("CONVOKE_TEMPERATURE", "0")),
         host=os.getenv("OLLAMA_HOST", "http://localhost:11434"),
     )

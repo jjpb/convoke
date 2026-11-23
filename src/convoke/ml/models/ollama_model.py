@@ -1,9 +1,9 @@
 
 from ollama import Client
 
-from askit.models.message import Message
-from askit.models.model_reply import ModelReply
-from askit.models.tool_call import ToolCall
+from convoke.models.message import Message
+from convoke.models.model_reply import ModelReply
+from convoke.models.tool_call import ToolCall
 
 
 class OllamaModel:

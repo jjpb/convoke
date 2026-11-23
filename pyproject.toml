@@ -1,5 +1,5 @@
 [project]
-name = "askit"
+name = "convoke"
 version = "0.1.0"
 description = "This is test application for practice on python and AI related stuff"
 readme = "README.md"
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-askit = "askit:main"
+convoke = "convoke:main"
 
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]

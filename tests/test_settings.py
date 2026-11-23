@@ -1,12 +1,12 @@
-from askit.settings import ModelSettings, load_model_settings
+from convoke.settings import ModelSettings, load_model_settings
 
-VARIABLES = ["ASKIT_MODEL_PROVIDER", "ASKIT_MODEL", "ASKIT_TEMPERATURE", "OLLAMA_HOST"]
+VARIABLES = ["CONVOKE_MODEL_PROVIDER", "CONVOKE_MODEL", "CONVOKE_TEMPERATURE", "OLLAMA_HOST"]
 
 
 def test_reads_values_from_environment(monkeypatch):
-    monkeypatch.setenv("ASKIT_MODEL_PROVIDER", "ollama")
-    monkeypatch.setenv("ASKIT_MODEL", "llama3.2")
-    monkeypatch.setenv("ASKIT_TEMPERATURE", "0.7")
+    monkeypatch.setenv("CONVOKE_MODEL_PROVIDER", "ollama")
+    monkeypatch.setenv("CONVOKE_MODEL", "llama3.2")
+    monkeypatch.setenv("CONVOKE_TEMPERATURE", "0.7")
     monkeypatch.setenv("OLLAMA_HOST", "http://example:1234")
 
     assert load_model_settings() == ModelSettings(
@@ -15,7 +15,7 @@ def test_reads_values_from_environment(monkeypatch):
 
 
 def test_temperature_is_a_float_not_a_string(monkeypatch):
-    monkeypatch.setenv("ASKIT_TEMPERATURE", "1")
+    monkeypatch.setenv("CONVOKE_TEMPERATURE", "1")
 
     assert isinstance(load_model_settings().temperature, float)
 

@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
-from askit.models.message import Message
-from askit.models.model_reply import ModelReply
+from convoke.models.message import Message
+from convoke.models.model_reply import ModelReply
 
 
 @dataclass

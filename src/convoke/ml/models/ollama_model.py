@@ -1,4 +1,3 @@
-
 from ollama import Client
 
 from convoke.models.message import Message
@@ -7,29 +6,21 @@ from convoke.models.tool_call import ToolCall
 
 
 class OllamaModel:
-    def __init__(
-        self,
-        model: str,
-        temperature: float,
-        host: str
-    ) -> None:
+    def __init__(self, model: str, temperature: float, host: str) -> None:
         self._client = Client(host=host)
         self._model = model
-        self._temperature = temperature    
+        self._temperature = temperature
 
-    def send_message(
-            self, 
-            instruction: str,
-            messages: list[Message]
-        ) -> ModelReply:
+    def send_message(self, instruction: str, messages: list[Message]) -> ModelReply:
 
         response = self._client.chat(
             model=self._model,
             messages=to_ollama_messages(instruction, messages),
-            options={"temperature": self._temperature}
+            options={"temperature": self._temperature},
         )
 
         return from_ollama_response(response)
+
 
 def from_ollama_response(response) -> ModelReply:
     return ModelReply(
@@ -42,9 +33,10 @@ def from_ollama_response(response) -> ModelReply:
         ],
     )
 
+
 def to_ollama_messages(
-    instruction: str, 
-    messages: list[Message]) -> list[dict[str, str]]: 
+    instruction: str, messages: list[Message]
+) -> list[dict[str, str]]:
 
     return [{"role": "system", "content": instruction}] + [
         {"role": m.role, "content": m.content} for m in messages

@@ -11,15 +11,13 @@ from convoke.models.tool_call import ToolCall
 
 
 def test_to_ollama_messages_puts_instruction_first_as_system():
-    messages = [
-        Message("user", "this is a message to you")
-    ]
+    messages = [Message("user", "this is a message to you")]
 
     result = to_ollama_messages("this is an instruction", messages=messages)
 
     assert result == [
         {"role": "system", "content": "this is an instruction"},
-        {"role": "user", "content": "this is a message to you"}
+        {"role": "user", "content": "this is a message to you"},
     ]
 
 

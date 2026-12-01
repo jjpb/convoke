@@ -1,6 +1,11 @@
 from convoke.settings import ModelSettings, load_model_settings
 
-VARIABLES = ["CONVOKE_MODEL_PROVIDER", "CONVOKE_MODEL", "CONVOKE_TEMPERATURE", "OLLAMA_HOST"]
+VARIABLES = [
+    "CONVOKE_MODEL_PROVIDER",
+    "CONVOKE_MODEL",
+    "CONVOKE_TEMPERATURE",
+    "OLLAMA_HOST",
+]
 
 
 def test_reads_values_from_environment(monkeypatch):

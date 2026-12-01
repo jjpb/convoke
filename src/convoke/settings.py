@@ -1,5 +1,6 @@
-import os 
+import os
 from dataclasses import dataclass
+
 
 @dataclass(frozen=True)
 class ModelSettings:
@@ -7,6 +8,7 @@ class ModelSettings:
     model: str
     temperature: float
     host: str
+
 
 def load_model_settings() -> ModelSettings:
     return ModelSettings(

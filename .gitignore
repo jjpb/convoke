@@ -27,5 +27,5 @@ data/
 .vscode/
 .idea/
 
-# Throwaway experiments (Lesson 2 scratch scripts)
+# Throwaway experiments
 scratch/

@@ -17,3 +17,12 @@ def load_model_settings() -> ModelSettings:
         temperature=float(os.getenv("CONVOKE_TEMPERATURE", "0")),
         host=os.getenv("OLLAMA_HOST", "http://localhost:11434"),
     )
+
+
+def load_tasks_api_key() -> str:
+    api_key = os.getenv("CONVOKE_TASKS_API_KEY")
+
+    if not api_key:
+        raise RuntimeError("API Key is not set")
+
+    return api_key

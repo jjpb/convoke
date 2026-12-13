@@ -1,4 +1,6 @@
-from convoke.settings import ModelSettings, load_model_settings
+import pytest
+
+from convoke.settings import ModelSettings, load_model_settings, load_tasks_api_key
 
 VARIABLES = [
     "CONVOKE_MODEL_PROVIDER",
@@ -32,3 +34,23 @@ def test_uses_defaults_when_variables_are_missing(monkeypatch):
     assert load_model_settings() == ModelSettings(
         provider="ollama", model="qwen3", temperature=0.0, host="http://localhost:11434"
     )
+
+
+def test_reads_tasks_api_key_from_environment(monkeypatch):
+    monkeypatch.setenv("CONVOKE_TASKS_API_KEY", "secret-123")
+
+    assert load_tasks_api_key() == "secret-123"
+
+
+def test_missing_tasks_api_key_raises(monkeypatch):
+    monkeypatch.delenv("CONVOKE_TASKS_API_KEY", raising=False)
+
+    with pytest.raises(RuntimeError, match="not set"):
+        load_tasks_api_key()
+
+
+def test_empty_tasks_api_key_raises(monkeypatch):
+    monkeypatch.setenv("CONVOKE_TASKS_API_KEY", "")
+
+    with pytest.raises(RuntimeError, match="not set"):
+        load_tasks_api_key()
